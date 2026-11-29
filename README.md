@@ -5,11 +5,22 @@
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://nextdns-live.pages.dev/)
 [![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)]()
 
+---
+
+## Tablet-Mockup Example/Demo
+
+<p align="center">
+  <img src="tablet-mockup-example.jpeg" alt="NextDNS Live Dashboard - Tablet-Mockup example" width="100%" style="max-width: 600px; border-radius: 8px; border: 1px solid #334155;">
+</p>
+
+---
+
 ## Overview
 
 **NextDNS Live** is a lightweight, single-file Progressive Web App (PWA) designed to provide instant, real-time insights and quick-action controls for your NextDNS traffic. Built with a pure RAM-first telemetry architecture, NextDNS remains the absolute **Single Source of Truth**, ensuring that historical logs remain true while allowing seamless runtime management.
 
 🌐 **Live Demo:** [nextdns-live.pages.dev](https://nextdns-live.pages.dev/)
+
 ---
 
 ## Architecture
@@ -38,14 +49,6 @@
 * **Seamless Touch Swiping:** Mobile-optimized swipe navigation between tabs (`touch-action: pan-y`) while keeping form inputs and text selection fully functional.
 * **Sticky Navigation Tabs:** Always accessible right below the header.
 * **Responsive Layouts:** Adaptive tables and compact KPI grids designed for smartphones, tablets, and desktops.
-
----
-
-## Screenshot
-
-<p align="center">
-  <img src="screenshot.png" alt="NextDNS Live Dashboard" width="100%" style="max-width: 600px; border-radius: 8px; border: 1px solid #334155;">
-</p>
 
 ---
 
