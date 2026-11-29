@@ -951,17 +951,7 @@
       return idx === -1 ? trimmed : trimmed.substring(0, idx) + '...';
     };
     
-    // Resolves IP via ipapi.co (HTTPS safe)
-    /*function getNextDNSIPDetails(ip) {
-      if (!ip) return { isp: 'ᯤ Unknown IP', location: 'Unknown' };
-      if (IP_CACHE[ip]) return IP_CACHE[ip];
-      if (IP_CACHE[ip] === null) return { isp: 'ᯤ Resolving...', location: '🔍 Fetching...' };
-    
-      IP_CACHE[ip] = null;
-      fetchIPGeodeticData(ip);
-      return { isp: 'ᯤ Resolving...', location: '🔍 Fetching...' };
-    }*/
-
+    // Resolves IP via ipapi.co (HTTPS safe, no key, less accuracy)
     function getNextDNSIPDetails(ip) {
       if (!ip) return { isp: 'ᯤ Unknown IP', location: 'Unknown' };
       const cleanIp = ip.trim();
@@ -1028,10 +1018,8 @@
         } catch (err) {
           IP_CACHE[currIp] = { isp: '🌐 Network Error', location: 'Unknown (Offline)' };
         }
-    
         setTimeout(processQueue, 250);
       }
-    
       processQueue();
     }
 
