@@ -7,13 +7,7 @@
 
 ---
 
-## Screenshot
-
-<p align="center">
-  <img src="screenshot.png" alt="NextDNS Live" width="100%" style="max-width: 600px; border-radius: 8px; border: 1px solid #334155;">
-</p>
-
-
+## Screenshots
 <table>
 <tr>
 <td align="center"><img src="screenshot.png" alt="Real-Time Analytics" width="230"><br><sub>Real-Time Analytics</sub></td>
@@ -21,7 +15,6 @@
 <td align="center"><img src="screenshot3.png" alt="Monitoring" width="230"><br><sub>Monitoring</sub></td>
 </tr>
 </table>
-
 
 ---
 
