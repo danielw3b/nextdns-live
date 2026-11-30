@@ -26,7 +26,7 @@
 ## Architecture
 
 <p align="center">
-  <img src="pwa-architecture.jpeg" alt="NextDNS Live PWA Architecture" width="100%" style="max-width: 600px; border-radius: 8px; border: 1px solid #334155;">
+  <img src="pwa-architecture1.jpeg" alt="NextDNS Live PWA Architecture" width="100%" style="max-width: 600px; border-radius: 8px; border: 1px solid #334155;">
 </p>
 
 
