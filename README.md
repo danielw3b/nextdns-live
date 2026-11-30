@@ -7,10 +7,10 @@
 
 ---
 
-## Tablet-Mockup Example/Demo
+## Screenshot
 
 <p align="center">
-  <img src="tablet-mockup-example.jpeg" alt="NextDNS Live Dashboard - Tablet-Mockup example" width="100%" style="max-width: 600px; border-radius: 8px; border: 1px solid #334155;">
+  <img src="screenshot.jpeg" alt="NextDNS Live" width="100%" style="max-width: 600px; border-radius: 8px; border: 1px solid #334155;">
 </p>
 
 ---
