@@ -10,7 +10,7 @@
 ## Screenshot
 
 <p align="center">
-  <img src="screenshot.jpeg" alt="NextDNS Live" width="100%" style="max-width: 600px; border-radius: 8px; border: 1px solid #334155;">
+  <img src="screenshot.png" alt="NextDNS Live" width="100%" style="max-width: 600px; border-radius: 8px; border: 1px solid #334155;">
 </p>
 
 ---
