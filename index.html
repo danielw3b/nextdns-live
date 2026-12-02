@@ -1171,7 +1171,13 @@
       buckets.forEach(b => b.ratio = b.total > 0 ? (b.blocked / b.total) * 100 : 0);
       currentChartBuckets = buckets;
     
-      const maxVal = Math.max(4, ...buckets.map(b => Math.max(b.allowed, b.blocked, b.total)));
+      //const maxVal = Math.max(4, ...buckets.map(b => Math.max(b.allowed, b.blocked, b.total)));
+      // NEW: Smooth peak damping and softer rounded bars
+      const rawMax = Math.max(4, ...buckets.map(b => Math.max(b.allowed, b.blocked, b.total)));
+      // Dampen downward drops slightly so bar heights stay calmer across polls
+      const prevMax = currentChartMetrics?.maxVal || rawMax;
+      const maxVal = rawMax >= prevMax ? rawMax : Math.max(rawMax, Math.round(prevMax * 0.85));
+    
       const pad = { top: 15, right: 28, bottom: 28, left: 28 };
       const cW = width - pad.left - pad.right;
       const cH = height - pad.top - pad.bottom;
@@ -1204,7 +1210,7 @@
       const getX = (i) => pad.left + (i * sW) + (sW / 2);
     
       // Draw stacked bars
-      buckets.forEach((b, i) => {
+      /*buckets.forEach((b, i) => {
         const x = pad.left + (i * sW) + ((sW - bW) / 2);
         const aH = (b.allowed / maxVal) * cH;
         const bH = (b.blocked / maxVal) * cH;
@@ -1216,6 +1222,32 @@
         if (aH > 0) {
           ctx.fillStyle = '#4ade80';
           ctx.fillRect(x, pad.top + cH - bH - aH, bW, aH);
+        }
+      });*/
+
+      // Draw softer stacked bars with subtle rounded corners
+      buckets.forEach((b, i) => {
+        const x = getBarX(i);
+        const aH = (b.allowed / maxVal) * cH;
+        const bH = (b.blocked / maxVal) * cH;
+        const radius = Math.min(3, bW / 2);
+      
+        if (bH > 0) {
+          const y = pad.top + cH - bH;
+          ctx.fillStyle = 'rgba(248, 113, 113, 0.82)';
+          ctx.beginPath();
+          ctx.roundRect(x, y, bW, bH, [radius, radius, 0, 0]);
+          ctx.fill();
+        }
+      
+        if (aH > 0) {
+          const y = pad.top + cH - bH - aH;
+          // Round top corners only when no blocked bar sits above it
+          const topRadii = bH > 0 ? [0, 0, 0, 0] : [radius, radius, 0, 0];
+          ctx.fillStyle = 'rgba(74, 222, 128, 0.78)';
+          ctx.beginPath();
+          ctx.roundRect(x, y, bW, aH, topRadii);
+          ctx.fill();
         }
       });
     
