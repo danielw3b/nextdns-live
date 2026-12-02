@@ -1224,10 +1224,10 @@
           ctx.fillRect(x, pad.top + cH - bH - aH, bW, aH);
         }
       });*/
-
+      
       // Draw softer stacked bars with subtle rounded corners
       buckets.forEach((b, i) => {
-        const x = getBarX(i);
+        const x = pad.left + (i * sW) + ((sW - bW) / 2);
         const aH = (b.allowed / maxVal) * cH;
         const bH = (b.blocked / maxVal) * cH;
         const radius = Math.min(3, bW / 2);
