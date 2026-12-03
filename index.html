@@ -1229,7 +1229,7 @@
         if (h <= 0 || w <= 0) return;
         ctx.beginPath();
         // Round top corners only on the topmost segment across all viewports
-        if (roundTop && ctx.roundRect) ctx.roundRect(x, y, w, h, [2, 2, 0, 0]);
+        if (roundTop && ctx.roundRect) ctx.roundRect(x, y, w, h, [4, 4, 0, 0]);
         else ctx.rect(x, y, w, h);
         ctx.fill();
       };
