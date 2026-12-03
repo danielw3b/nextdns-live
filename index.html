@@ -1209,7 +1209,7 @@
       const getX = (i) => pad.left + (i * sW) + (sW / 2);
     
       // Draw stacked bars
-      buckets.forEach((b, i) => {
+      /*buckets.forEach((b, i) => {
         const x = pad.left + (i * sW) + ((sW - bW) / 2);
         const aH = (b.allowed / maxVal) * cH;
         const bH = (b.blocked / maxVal) * cH;
@@ -1222,8 +1222,33 @@
           ctx.fillStyle = '#4ade80';
           ctx.fillRect(x, pad.top + cH - bH - aH, bW, aH);
         }
+      });*/
+
+      // Draw stacked bars with top-corner rounding on the topmost visible segment
+      const drawRoundedBar = (x, y, w, h, roundTop) => {
+        if (h <= 0 || w <= 0) return;
+        ctx.beginPath();
+        // Round top corners only on the topmost segment across all viewports
+        if (roundTop && ctx.roundRect) ctx.roundRect(x, y, w, h, [2, 2, 0, 0]);
+        else ctx.rect(x, y, w, h);
+        ctx.fill();
+      };
+      
+      buckets.forEach((b, i) => {
+        const x = pad.left + (i * sW) + ((sW - bW) / 2);
+        const aH = (b.allowed / maxVal) * cH;
+        const bH = (b.blocked / maxVal) * cH;
+      
+        if (bH > 0) {
+          ctx.fillStyle = '#f87171';
+          drawRoundedBar(x, pad.top + cH - bH, bW, bH, aH <= 0);
+        }
+        if (aH > 0) {
+          ctx.fillStyle = '#4ade80';
+          drawRoundedBar(x, pad.top + cH - bH - aH, bW, aH, true);
+        }
       });
-    
+        
       // Draw trend line
       ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 2;
